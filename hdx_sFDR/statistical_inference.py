@@ -669,7 +669,7 @@ def analyze_hdx_data(df, structure, lambda_seq=1, lambda_struct=1, alpha=0.5, tr
     alpha : float, optional
         Confidence weight parameter. Default is 0.5.
     transform_sum : bool, optional
-        Whether to use sum transformation for weighted p-values. Default is True.
+        Currently unused (kept for backward compatibility). Default is True.
         
     Returns:
     --------
@@ -700,8 +700,7 @@ def analyze_hdx_data(df, structure, lambda_seq=1, lambda_struct=1, alpha=0.5, tr
     print("Calculating corrected statistics...")
     weighted_pvalues, qvalues = calculate_weighted_pvalues_with_timepoints(
         peptides, 
-        weights, 
-        transform_sum=transform_sum
+        weights
     )
     
     # Estimate effective number of tests
